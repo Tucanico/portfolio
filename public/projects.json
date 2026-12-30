@@ -16,6 +16,22 @@
   "cv": {
     "professionalExperience": [
       {
+        "title": "Technical Lead | BackToLife",
+        "meta": "June 2026 – Present | Barcelona",
+        "bullets": [
+          "Led a team of three engineers, owning planning, code reviews, mentoring, and product priorities across two mobile apps.",
+          "Owned App Store and Google Play releases, subscriptions, and security, keeping both apps above 99.7% crash-free."
+        ]
+      },
+      {
+        "title": "Full Stack Software Engineer | BackToLife",
+        "meta": "March 2026 - May 2026 | Barcelona",
+        "bullets": [
+          "Built BackToLife Parent from scratch, a Flutter app that lets parents set rules and monitor their child's usage remotely.",
+          "Shipped features across two Flutter apps, a Laravel and MySQL API, and native Swift and Kotlin app-blocking modules."
+        ]
+      },
+      {
         "title": "Full Stack Developer (Volunteer) | Need4Deed",
         "meta": "June 2025 – November 2025 | Berlin",
         "bullets": [
@@ -29,22 +45,6 @@
         "bullets": [
           "Led teams of up to 4 people in fast-paced, high-pressure environments.",
           "Applied a detail-oriented approach to manage complex operations and maintain high standards of performance."
-        ]
-      },
-      {
-        "title": "Full Stack Software Engineer | BackToLife",
-        "meta": "March 2026 - May 2026 | Barcelona",
-        "bullets": [
-          "Built BackToLife Parent from scratch, a Flutter app that lets parents set rules and monitor their child's usage remotely.",
-          "Shipped features across two Flutter apps, a Laravel and MySQL API, and native Swift and Kotlin app-blocking modules."
-        ]
-      },
-      {
-        "title": "Technical Lead | BackToLife",
-        "meta": "June 2026 – Present | Barcelona",
-        "bullets": [
-          "Led a team of three engineers, owning planning, code reviews, mentoring, and product priorities across two mobile apps.",
-          "Owned App Store and Google Play releases, subscriptions, and security, keeping both apps above 99.7% crash-free."
         ]
       }
     ],
