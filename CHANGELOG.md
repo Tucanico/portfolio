@@ -16,6 +16,10 @@ Body paragraph: what changed and why. Reference files with [path](path) links.
 
 ---
 
+## 2026-12-30 10:17 — fix(deps): mongodb 7.10.1 and patched lint tooling, npm audit clean
+
+`mongodb` went from 6.0.0 to 7.10.1 for a critical advisory ([GHSA-qmhq-mh7j-xr7c](https://github.com/advisories/GHSA-qmhq-mh7j-xr7c)): with a `mongodb+srv://` address, which this site uses, forged DNS answers could send the database connection to another server. The fix only exists from 7.8.0 on; 8.0.0 was left out because it is a bigger jump and not needed for it. `npm audit fix` cleared the rest in [package-lock.json](package-lock.json), all development tooling: minimatch (possible since `typescript-eslint` 8.79.0 accepts version 11), cross-spawn and semver. `npm audit` reports 0 vulnerabilities. No code changed: lint and build pass, and against a local stand-in for MongoDB the visit logger saves visits and reconnects after a failure as before.
+
 ## 2026-12-30 10:08 — fix(design): quick tour arrows no longer cover the text on tablets
 
 Between 551 and about 870px wide the side arrows of the quick tour covered the edge of the text: by 4px up to 768px, and by up to 16px just above, where the arrows are larger. The side padding in [speeddate.module.css](styles/speeddate.module.css) was narrower than the arrows plus their margin; it is now 4.25rem up to 768px and 5.5rem above, 8px more than the arrows need. Wider screens look the same because the text is capped at 720px. Checked all 10 slides at 551, 768, 820, 880 and 1440px, and at 390 and 320px, where the arrows sit in the bottom bar.
