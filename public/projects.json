@@ -25,7 +25,7 @@
       },
       {
         "title": "Full Stack Software Engineer | BackToLife",
-        "meta": "March 2026 - May 2026 | Barcelona",
+        "meta": "March 2026 – May 2026 | Barcelona",
         "bullets": [
           "Built BackToLife Parent from scratch, a Flutter app that lets parents set rules and monitor their child's usage remotely.",
           "Shipped features across two Flutter apps, a Laravel and MySQL API, and native Swift and Kotlin app-blocking modules."
