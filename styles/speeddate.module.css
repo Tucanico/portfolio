@@ -90,7 +90,7 @@
   align-items: center;
   justify-content: center;
   position: relative;
-  padding: 2rem 4rem;
+  padding: 2rem 5.5rem;
 }
 
 .sd_arrow {
@@ -225,7 +225,7 @@
 
 @media (max-width: 768px) {
   .sd_content_wrap {
-    padding: 2rem 3.5rem;
+    padding: 2rem 4.25rem;
   }
   .sd_arrow {
     width: 48px;
