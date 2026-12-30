@@ -16,6 +16,10 @@ Body paragraph: what changed and why. Reference files with [path](path) links.
 
 ---
 
+## 2026-12-30 10:49 — feat(content): content schema, checked before every build
+
+[content.schema.json](content.schema.json) describes every field of [public/projects.json](public/projects.json) in JSON Schema: labels, help texts, allowed values and formats. The admin site will build its editing form from it and save to `main`, where an edit goes live without anyone reading it first, so `npm run build` now runs [scripts/check-content.mjs](scripts/check-content.mjs) before Next.js and stops on a problem, naming the entry and the field. Until now only broken JSON or a missing `projects` list stopped a build. Images are limited to Cloudinary links and files in `public/`, because `next/image` breaks the page for any other address. The script also checks what a schema can't: IDs used twice, technologies that point to a project that doesn't exist, and icon files that aren't there. `ajv` is a new development dependency. Tried with 16 kinds of bad content; the current content passes.
+
 ## 2026-12-30 10:46 — feat(api): status endpoint for the admin site
 
 `GET /api/status` ([pages/api/status.ts](pages/api/status.ts)) answers in version 1 of the status format shared by all the apps the admin site shows: the deployed commit, whether the visit database can be reached, visit totals (24 hours, 7 days, 30 days, all time) and how many projects and technologies the site has. It returns totals only, never single visits, and needs the header `Authorization: Bearer <STATUS_TOKEN>`; without the variable set it refuses everyone. The visit figures share one item so that a database outage shows as one error and one unreadable figure instead of five problems. The endpoint gives up on the database after 5 seconds, because the driver waits 30, and never repeats the driver's message, which can contain the cluster's address. Checked against a local stand-in for MongoDB: working, empty, failing the query, hanging, unreachable and not configured. [README.md](README.md) covers the new variable.

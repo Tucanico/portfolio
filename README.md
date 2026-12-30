@@ -13,7 +13,7 @@ Portfolio of Jacopo Lombardo, live at [jacopolombardo.com](https://jacopolombard
 
 ## How it works
 
-- Every page is built once at build time (`getStaticProps`) from [public/projects.json](public/projects.json), read by [lib/content.ts](lib/content.ts). To change the content, edit that file: it shows up with the next build. If the file is missing or broken, the build fails instead of deploying empty pages.
+- Every page is built once at build time (`getStaticProps`) from [public/projects.json](public/projects.json), read by [lib/content.ts](lib/content.ts). To change the content, edit that file: it shows up with the next build. Every build first checks it against [content.schema.json](content.schema.json) and stops if something is wrong, so a bad edit never goes live. A new field goes in the schema too.
 - The only database is MongoDB Atlas, used by the visit logger and the status endpoint per request. The build never connects to it.
 - Styling: CSS Modules in `styles/`, a Bootstrap subset for the base styles and the navbar ([styles/bootstrap.scss](styles/bootstrap.scss)), Poppins through `next/font`, animations with framer-motion.
 
@@ -30,6 +30,7 @@ Set `MONGODB_URI` in `.env.local` (and in the Vercel project settings for produc
 
 - `npm run dev`: development server
 - `npm run build` and `npm run start`: production build and server
+- `npm run check-content`: only the content check, which the build also runs
 - `npm run lint`: ESLint
 
 ## Troubleshooting: `Could not connect to MongoDB (querySrv ENOTFOUND …)`
