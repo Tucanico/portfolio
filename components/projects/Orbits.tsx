@@ -406,11 +406,11 @@ export default function Orbits({ containerRef, orbitalData, isMobile, activeFilt
   }, []);
 
   const pageToSvg = useCallback((px: number, py: number) => {
-    const svg = svgRef.current;
-    if (!svg) return { x: 0, y: 0 };
-    const rect = svg.getBoundingClientRect();
-    const s = VIEW_W / rect.width;
-    return { x: (px - rect.left) * s, y: (py - rect.top) * s };
+    // The browser's own matrix includes the viewBox offset and letterboxing, which scaling by width alone misses.
+    const ctm = svgRef.current?.getScreenCTM();
+    if (!ctm) return { x: 0, y: 0 };
+    const { x, y } = new DOMPoint(px, py).matrixTransform(ctm.inverse());
+    return { x, y };
   }, []);
 
   const onDragStart = useCallback(

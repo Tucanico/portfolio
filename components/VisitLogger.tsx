@@ -22,7 +22,10 @@ export default function VisitLogger() {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(payload),
     })
-      .then(() => sessionStorage.setItem(SESSION_KEY, "1"))
+      .then((res) => {
+        // fetch also resolves on a 500: leave the flag unset so the next page load retries.
+        if (res.ok) sessionStorage.setItem(SESSION_KEY, "1");
+      })
       .catch(() => {});
   }, []);
 

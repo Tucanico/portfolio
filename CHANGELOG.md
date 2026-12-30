@@ -16,6 +16,12 @@ Body paragraph: what changed and why. Reference files with [path](path) links.
 
 ---
 
+## 2026-12-30 09:49 — fix(projects): drag the orbits around their real centre, retry failed visits
+
+Dragging the orbits on desktop turned the planets by the wrong amount: `pageToSvg` in [Orbits.tsx](components/projects/Orbits.tsx) scaled the pointer position by width only and ignored where the viewBox starts vertically (about 82 units down), so angles were measured around a point below the visible centre. It now uses the SVG's own screen matrix, which also covers letterboxing. In the browser, a 90 degree drag around the centre turns the planets 90 degrees at 1440, 1920 and 1000 px wide; the old formula gives 53. Phones have no orbit dragging.
+
+[VisitLogger.tsx](components/VisitLogger.tsx) marked the visit as recorded on any response, because `fetch` only rejects on network errors, so a visit lost to a 500 (a paused Atlas cluster, for example) was never retried. It now sets the flag only on a successful response, and the next page load in that session tries again.
+
 ## 2026-12-30 09:12 — docs(workflow): keep open threads in a local SESSION.md
 
 [CLAUDE.md](CLAUDE.md) now imports `SESSION.md`, a short list of the open threads of the work in progress, and says how to maintain it. Conversation history can be cleared or expire, and whatever was still open then went with it. The file is in [.gitignore](.gitignore) because it describes one machine's work in progress; planned work stays in [TODO.md](TODO.md).
