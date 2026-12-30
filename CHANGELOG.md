@@ -16,6 +16,10 @@ Body paragraph: what changed and why. Reference files with [path](path) links.
 
 ---
 
+## 2026-12-30 09:12 — docs(workflow): keep open threads in a local SESSION.md
+
+[CLAUDE.md](CLAUDE.md) now imports `SESSION.md`, a short list of the open threads of the work in progress, and says how to maintain it. Conversation history can be cleared or expire, and whatever was still open then went with it. The file is in [.gitignore](.gitignore) because it describes one machine's work in progress; planned work stays in [TODO.md](TODO.md).
+
 ## 2026-11-12 09:59 — chore(content): remove the 2023 CV PDF
 
 Deleted `public/Jacopo Lombardo.pdf`, a one-page Canva export from 2023. No page linked to it, but everything in `public/` is served, so it was still downloadable at `/Jacopo%20Lombardo.pdf` with the old `jacopo.lombardo@outlook.com` address; the site everywhere else uses `job@jacopolombardo.com`.
