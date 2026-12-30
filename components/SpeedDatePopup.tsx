@@ -21,6 +21,15 @@ export default function SpeedDatePopup() {
     return () => clearTimeout(t);
   }, []);
 
+  useEffect(() => {
+    if (!visible) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setVisible(false);
+    };
+    document.addEventListener("keydown", onKeyDown);
+    return () => document.removeEventListener("keydown", onKeyDown);
+  }, [visible]);
+
   const handleYes = () => {
     setVisible(false);
     router.push("/speed-date");
@@ -31,7 +40,15 @@ export default function SpeedDatePopup() {
   if (!visible) return null;
 
   return (
-    <div className={styles.popup_backdrop} role="dialog" aria-labelledby="speeddate-title" aria-modal="true">
+    <div
+      className={styles.popup_backdrop}
+      role="dialog"
+      aria-labelledby="speeddate-title"
+      aria-modal="true"
+      onClick={(e) => {
+        if (e.target === e.currentTarget) handleNo();
+      }}
+    >
       <div className={styles.popup_card}>
         <h2 id="speeddate-title" className={styles.popup_title}>Speed date</h2>
         <p className={styles.popup_text}>

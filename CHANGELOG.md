@@ -16,6 +16,12 @@ Body paragraph: what changed and why. Reference files with [path](path) links.
 
 ---
 
+## 2026-12-30 10:00 — fix(design): quick tour arrows on phones, tour popup closes on Esc and outside clicks
+
+On phones the arrows of the quick tour covered the edge of the text by 4px and left it a 208px column at 320px. Up to 550px wide they now sit in a bar fixed to the bottom of the screen and the text uses the full width ([speeddate.module.css](styles/speeddate.module.css)). Slides can be taller than a phone screen and the arrows are now reachable from any scroll position, so [speed-date.tsx](pages/speed-date.tsx) opens every slide at the top. Checked all 10 slides at 1440, 390 and 320px: nothing is wider than the screen, the end of every slide clears the bar, and desktop keeps its layout.
+
+[SpeedDatePopup.tsx](components/SpeedDatePopup.tsx) only closed with its two buttons. Esc and a click outside the card now close it too, the same as "No"; a click inside doesn't.
+
 ## 2026-12-30 09:59 — fix(db): reconnect after a failed MongoDB connection
 
 [lib/mongodb.ts](lib/mongodb.ts) connected once, when the module loaded, and every request awaited that same promise. If the first attempt failed (a paused Atlas cluster, a network blip), every visit that server process handled returned a 500 until the process was recycled, even with the database back, which also defeated the browser's retry. It now exports `getClient()`, which connects on the first request, shares the working connection and drops a failed attempt, so the next request connects again; [visit.ts](pages/api/visit.ts) is its only user. Checked with production builds and a local stand-in for MongoDB started after two failed requests: the old build kept returning 500, the new one returned 201 and sent the inserts.
