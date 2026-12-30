@@ -4,7 +4,8 @@ import type { MongoClient } from "mongodb";
 // Imported, not read from disk like lib/content.ts: Vercel doesn't ship public/ with the API functions.
 import content from "@/public/projects.json";
 
-// Answers in the status format shared by all the apps the admin site shows, version 1.
+// Answers in the status format shared by all the apps the admin site shows, version 1:
+// https://github.com/Tucanico/tucanico-dev/blob/main/docs/status-format.md
 interface Item {
   id: string;
   label: string;

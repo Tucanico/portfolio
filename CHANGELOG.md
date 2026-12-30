@@ -16,6 +16,10 @@ Body paragraph: what changed and why. Reference files with [path](path) links.
 
 ---
 
+## 2026-12-30 10:51 — chore(content): drop a repeated tag and reformat projects.json
+
+Ciao Claudia listed MongoDB twice, so its page showed the tag twice; the schema now rejects repeated technologies in a project's stack. [public/projects.json](public/projects.json) is also rewritten the way the admin site will save it (`JSON.stringify` with 2 spaces, every list item on its own line), so that its first save doesn't change over 200 lines and later diffs show only the real edit. Apart from the tag, the data is identical.
+
 ## 2026-12-30 10:49 — feat(content): content schema, checked before every build
 
 [content.schema.json](content.schema.json) describes every field of [public/projects.json](public/projects.json) in JSON Schema: labels, help texts, allowed values and formats. The admin site will build its editing form from it and save to `main`, where an edit goes live without anyone reading it first, so `npm run build` now runs [scripts/check-content.mjs](scripts/check-content.mjs) before Next.js and stops on a problem, naming the entry and the field. Until now only broken JSON or a missing `projects` list stopped a build. Images are limited to Cloudinary links and files in `public/`, because `next/image` breaks the page for any other address. The script also checks what a schema can't: IDs used twice, technologies that point to a project that doesn't exist, and icon files that aren't there. `ajv` is a new development dependency. Tried with 16 kinds of bad content; the current content passes.
