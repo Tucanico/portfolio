@@ -1,6 +1,6 @@
 import Head from "next/head";
 import Link from "next/link";
-import { useState, useCallback } from "react";
+import { useState, useCallback, useLayoutEffect } from "react";
 import NavBar from "@/components/NavBar";
 import { getContent } from "@/lib/content";
 import styles from "@/styles/speeddate.module.css";
@@ -157,6 +157,11 @@ export default function SpeedDatePage({
   const [step, setStep] = useState(0);
   const projectCount = projects.length;
   const totalSteps = 1 + projectCount + STEPS_AFTER_PROJECTS;
+
+  // Slides can be taller than a phone screen: without this, the next one opens scrolled down.
+  useLayoutEffect(() => {
+    window.scrollTo({ top: 0, behavior: "instant" });
+  }, [step]);
 
   const goPrev = useCallback(() => {
     setStep((s) => (s > 0 ? s - 1 : s));

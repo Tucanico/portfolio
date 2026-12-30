@@ -1,0 +1,377 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Site content",
+  "description": "Describes public/projects.json. The build checks the file against it, and the admin site builds its form from it. x-multiline: long text. x-locked: can't change once created. x-ref: the ID of an entry in that list.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "intro",
+    "about-me",
+    "contact",
+    "cv",
+    "projects",
+    "technologies"
+  ],
+  "properties": {
+    "intro": {
+      "title": "Intro",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "title",
+        "photo"
+      ],
+      "properties": {
+        "name": {
+          "title": "Name",
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "title": {
+          "title": "Job title",
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "photo": {
+          "title": "Photo",
+          "description": "A Cloudinary link: the site can't show images from other addresses.",
+          "type": "string",
+          "pattern": "^https://res\\.cloudinary\\.com/\\S+$"
+        }
+      }
+    },
+    "about-me": {
+      "title": "About",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "text",
+        "shortText"
+      ],
+      "properties": {
+        "text": {
+          "title": "Text",
+          "description": "Shown on the home page.",
+          "type": "string",
+          "pattern": "\\S",
+          "x-multiline": true
+        },
+        "shortText": {
+          "title": "Short text",
+          "description": "Shown in the quick tour.",
+          "type": "string",
+          "pattern": "\\S",
+          "x-multiline": true
+        }
+      }
+    },
+    "contact": {
+      "title": "Contact",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "email",
+        "linkedin",
+        "github"
+      ],
+      "properties": {
+        "email": {
+          "title": "Email",
+          "description": "Public contact address.",
+          "type": "string",
+          "pattern": "^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$"
+        },
+        "linkedin": {
+          "title": "LinkedIn",
+          "description": "Full https:// address.",
+          "type": "string",
+          "pattern": "^https://\\S+$"
+        },
+        "github": {
+          "title": "GitHub",
+          "description": "Full https:// address.",
+          "type": "string",
+          "pattern": "^https://\\S+$"
+        }
+      }
+    },
+    "cv": {
+      "title": "CV",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "professionalExperience",
+        "education",
+        "languages"
+      ],
+      "properties": {
+        "professionalExperience": {
+          "title": "Professional experience",
+          "type": "array",
+          "items": {
+            "title": "Entry",
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "title",
+              "meta",
+              "bullets"
+            ],
+            "properties": {
+              "title": {
+                "title": "Title",
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "meta": {
+                "title": "Dates and place",
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "bullets": {
+                "title": "Points",
+                "type": "array",
+                "items": {
+                  "title": "Point",
+                  "type": "string",
+                  "pattern": "\\S"
+                }
+              }
+            }
+          }
+        },
+        "education": {
+          "title": "Education",
+          "type": "array",
+          "items": {
+            "title": "Entry",
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "title",
+              "meta",
+              "bullets"
+            ],
+            "properties": {
+              "title": {
+                "title": "Title",
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "meta": {
+                "title": "Dates and place",
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "bullets": {
+                "title": "Points",
+                "type": "array",
+                "items": {
+                  "title": "Point",
+                  "type": "string",
+                  "pattern": "\\S"
+                }
+              }
+            }
+          }
+        },
+        "languages": {
+          "title": "Languages",
+          "type": "array",
+          "items": {
+            "title": "Language",
+            "description": "For example: English: C1 (Advanced)",
+            "type": "string",
+            "pattern": "\\S"
+          }
+        }
+      }
+    },
+    "projects": {
+      "title": "Projects",
+      "minItems": 1,
+      "type": "array",
+      "items": {
+        "title": "Project",
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "name",
+          "domain",
+          "type",
+          "ring",
+          "tech_stack",
+          "description",
+          "shortDescription",
+          "isShared",
+          "highlighted",
+          "repository",
+          "link"
+        ],
+        "properties": {
+          "id": {
+            "title": "ID",
+            "description": "Part of the page address (/project/id). Lowercase letters, numbers, - and _. Can't change once created.",
+            "type": "string",
+            "pattern": "^[a-z0-9]+([-_][a-z0-9]+)*$",
+            "x-locked": true
+          },
+          "name": {
+            "title": "Name",
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "domain": {
+            "title": "Domain",
+            "description": "The orbit group and list column it belongs to.",
+            "enum": [
+              "software",
+              "web"
+            ]
+          },
+          "type": {
+            "title": "Type",
+            "description": "Used by the filters.",
+            "enum": [
+              "independent",
+              "professional",
+              "CODAC",
+              "42"
+            ]
+          },
+          "ring": {
+            "title": "Ring",
+            "description": "Distance from the centre of its orbit group. 0 is the centre.",
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 10
+          },
+          "tech_stack": {
+            "title": "Stack",
+            "type": "array",
+            "items": {
+              "title": "Technology",
+              "type": "string",
+              "pattern": "\\S"
+            },
+            "uniqueItems": true
+          },
+          "description": {
+            "title": "Description",
+            "description": "Shown on the project page and in the quick tour.",
+            "type": "string",
+            "pattern": "\\S",
+            "x-multiline": true
+          },
+          "shortDescription": {
+            "title": "Short description",
+            "description": "Shown in the orbits and in the list.",
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "isShared": {
+            "title": "Convergence zone",
+            "description": "Puts it between the two orbit groups, for projects that belong to both.",
+            "type": "boolean"
+          },
+          "highlighted": {
+            "title": "Highlighted",
+            "description": "Marks it with a star.",
+            "type": "boolean"
+          },
+          "repository": {
+            "title": "Repository",
+            "description": "Full https:// address, or empty.",
+            "type": "string",
+            "pattern": "^$|^https://\\S+$"
+          },
+          "link": {
+            "title": "Live site",
+            "description": "Full https:// address, or empty.",
+            "type": "string",
+            "pattern": "^$|^https://\\S+$"
+          }
+        }
+      }
+    },
+    "technologies": {
+      "title": "Technologies",
+      "type": "array",
+      "items": {
+        "title": "Technology",
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "name",
+          "type",
+          "level",
+          "projects",
+          "alwaysShown",
+          "icon"
+        ],
+        "properties": {
+          "id": {
+            "title": "ID",
+            "description": "Lowercase letters, numbers, - and _. Can't change once created.",
+            "type": "string",
+            "pattern": "^[a-z0-9]+([-_][a-z0-9]+)*$",
+            "x-locked": true
+          },
+          "name": {
+            "title": "Name",
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "type": {
+            "title": "Type",
+            "description": "The group it is shown in.",
+            "enum": [
+              "Language",
+              "Framework",
+              "Library",
+              "Database",
+              "Runtime",
+              "Tool",
+              "Platform",
+              "Protocol",
+              "API"
+            ]
+          },
+          "level": {
+            "title": "Level",
+            "enum": [
+              "Familiar",
+              "Proficient",
+              "Expert"
+            ]
+          },
+          "projects": {
+            "title": "Projects",
+            "description": "IDs of the projects that use it.",
+            "uniqueItems": true,
+            "type": "array",
+            "items": {
+              "title": "Project",
+              "type": "string",
+              "x-ref": "projects"
+            }
+          },
+          "alwaysShown": {
+            "title": "Always shown",
+            "description": "If not, it only appears after pressing +.",
+            "type": "boolean"
+          },
+          "icon": {
+            "title": "Icon",
+            "description": "A Cloudinary link, a file in public/ (starting with /), or empty.",
+            "type": "string",
+            "pattern": "^$|^/\\S+$|^https://res\\.cloudinary\\.com/\\S+$"
+          }
+        }
+      }
+    }
+  }
+}

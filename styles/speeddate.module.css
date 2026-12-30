@@ -90,7 +90,7 @@
   align-items: center;
   justify-content: center;
   position: relative;
-  padding: 2rem 4rem;
+  padding: 2rem 5.5rem;
 }
 
 .sd_arrow {
@@ -225,7 +225,7 @@
 
 @media (max-width: 768px) {
   .sd_content_wrap {
-    padding: 2rem 3.5rem;
+    padding: 2rem 4.25rem;
   }
   .sd_arrow {
     width: 48px;
@@ -237,5 +237,27 @@
   }
   .sd_arrow_right {
     right: 0.75rem;
+  }
+}
+
+/* Phones have no room for arrows beside the text, so they sit in a bar at the bottom. */
+@media (max-width: 550px) {
+  .sd_content_wrap {
+    padding: 2rem 1.25rem 5.5rem;
+  }
+  .sd_content_wrap::after {
+    content: "";
+    position: fixed;
+    inset: auto 0 0;
+    height: 4.5rem;
+    background: #0a0a0b;
+    border-top: 1px solid var(--divider);
+    z-index: 9;
+  }
+  .sd_arrow {
+    position: fixed;
+    top: auto;
+    bottom: 0.75rem;
+    transform: none;
   }
 }

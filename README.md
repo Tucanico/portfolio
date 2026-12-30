@@ -1,4 +1,4 @@
-# Personal Site
+# Portfolio
 
 Portfolio of Jacopo Lombardo, live at [jacopolombardo.com](https://jacopolombardo.com). Built with Next.js 16 (Pages Router) and deployed on Vercel. Its content lives in [public/projects.json](public/projects.json); MongoDB Atlas stores only the visits.
 
@@ -8,12 +8,13 @@ Portfolio of Jacopo Lombardo, live at [jacopolombardo.com](https://jacopolombard
 - **Project pages** ([pages/project/[id].tsx](pages/project/[id].tsx)): one per project.
 - **Quick tour** ([pages/speed-date.tsx](pages/speed-date.tsx)) and **privacy** ([pages/privacy.tsx](pages/privacy.tsx)).
 - **Visit logging**: [pages/api/visit.ts](pages/api/visit.ts) stores one anonymous visit per browser session; the privacy page lists what it stores.
+- **Status**: [pages/api/status.ts](pages/api/status.ts) answers the admin site with the database's health, visit totals and content counts, for requests that carry the token.
 - **SEO**: page metadata and link previews in [pages/_app.tsx](pages/_app.tsx) (site values in [lib/site.ts](lib/site.ts)), [public/robots.txt](public/robots.txt), and a sitemap built from the projects ([app/sitemap.ts](app/sitemap.ts)).
 
 ## How it works
 
-- Every page is built once at build time (`getStaticProps`) from [public/projects.json](public/projects.json), read by [lib/content.ts](lib/content.ts). To change the content, edit that file: it shows up with the next build. If the file is missing or broken, the build fails instead of deploying empty pages.
-- The only database is MongoDB Atlas, used by the visit logger per request. The build never connects to it.
+- Every page is built once at build time (`getStaticProps`) from [public/projects.json](public/projects.json), read by [lib/content.ts](lib/content.ts). To change the content, edit that file: it shows up with the next build. Every build first checks it against [content.schema.json](content.schema.json) and stops if something is wrong, so a bad edit never goes live. A new field goes in the schema too.
+- The only database is MongoDB Atlas, used by the visit logger and the status endpoint per request. The build never connects to it.
 - Styling: CSS Modules in `styles/`, a Bootstrap subset for the base styles and the navbar ([styles/bootstrap.scss](styles/bootstrap.scss)), Poppins through `next/font`, animations with framer-motion.
 
 ## Setup
@@ -23,12 +24,13 @@ npm install
 npm run dev
 ```
 
-Set `MONGODB_URI` in `.env.local` (and in the Vercel project settings for production) for the visit logger; the build doesn't need it. [docs/MONGODB_SETUP.md](docs/MONGODB_SETUP.md) covers creating a cluster. Then open [http://localhost:3000](http://localhost:3000).
+Set `MONGODB_URI` in `.env.local` (and in the Vercel project settings for production) for the visit logger; the build doesn't need it. [docs/MONGODB_SETUP.md](docs/MONGODB_SETUP.md) covers creating a cluster. Set `STATUS_TOKEN` in the same two places for the status endpoint (`openssl rand -hex 32` makes one): without it, `/api/status` always answers 401. Then open [http://localhost:3000](http://localhost:3000).
 
 ## Scripts
 
 - `npm run dev`: development server
 - `npm run build` and `npm run start`: production build and server
+- `npm run check-content`: only the content check, which the build also runs
 - `npm run lint`: ESLint
 
 ## Troubleshooting: `Could not connect to MongoDB (querySrv ENOTFOUND …)`

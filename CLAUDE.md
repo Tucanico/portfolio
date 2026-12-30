@@ -1,5 +1,7 @@
 # Claude Instructions
 
+@SESSION.md
+
 ## Commit block after medium / big changes
 
 After any change that's worth marking as a checkpoint (a feature, a refactor, a multi-file bug fix, a docs rewrite, a config or dependency change), end the turn with a copy-pasteable commit block in this exact form:
@@ -55,6 +57,7 @@ Do not use the em dash (`—`) as a connector or parenthetical inside a sentence
 
 - **`CHANGELOG.md`** records what was done, per the format above. Always.
 - **`TODO.md`** holds only open work. When something ships, delete it from TODO; the changelog is the done-record. No `✅`, no strike-through, no `[x]`/`[ ]` checkboxes in TODO, plain bullets only. Strip finished parts out of partially-done items.
+- **`SESSION.md`** (gitignored, imported at the top of this file) holds the open threads of the work in progress, so a `/clear` loses nothing. Update it with every commit block and at the end of every task, and remove closed threads. About 60 lines at most; each entry has its date, its evidence (where it lives, not a copy) and its next step. No log lines, emails or personal data, and nothing already kept in another file. Re-check an entry against the code before acting on it.
 
 ## Visual changes
 

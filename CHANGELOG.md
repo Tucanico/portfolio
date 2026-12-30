@@ -16,6 +16,50 @@ Body paragraph: what changed and why. Reference files with [path](path) links.
 
 ---
 
+## 2026-12-30 11:02 — chore(infra): rename the project to portfolio
+
+The project is now called `portfolio` in the status endpoint, [package.json](package.json), [README.md](README.md) and on GitHub, because that says what it is in the admin site's list of apps. It was done before the endpoint went live, since an app's short name in the status format is meant to stay fixed. The MongoDB database and the Cloudinary folder keep the name `personal-site`: the saved visits and the image links depend on it.
+
+## 2026-12-30 10:51 — chore(content): drop a repeated tag and reformat projects.json
+
+Ciao Claudia listed MongoDB twice, so its page showed the tag twice; the schema now rejects repeated technologies in a project's stack. [public/projects.json](public/projects.json) is also rewritten the way the admin site will save it (`JSON.stringify` with 2 spaces, every list item on its own line), so that its first save doesn't change over 200 lines and later diffs show only the real edit. Apart from the tag, the data is identical.
+
+## 2026-12-30 10:49 — feat(content): content schema, checked before every build
+
+[content.schema.json](content.schema.json) describes every field of [public/projects.json](public/projects.json) in JSON Schema: labels, help texts, allowed values and formats. The admin site will build its editing form from it and save to `main`, where an edit goes live without anyone reading it first, so `npm run build` now runs [scripts/check-content.mjs](scripts/check-content.mjs) before Next.js and stops on a problem, naming the entry and the field. Until now only broken JSON or a missing `projects` list stopped a build. Images are limited to Cloudinary links and files in `public/`, because `next/image` breaks the page for any other address. The script also checks what a schema can't: IDs used twice, technologies that point to a project that doesn't exist, and icon files that aren't there. `ajv` is a new development dependency. Tried with 16 kinds of bad content; the current content passes.
+
+## 2026-12-30 10:46 — feat(api): status endpoint for the admin site
+
+`GET /api/status` ([pages/api/status.ts](pages/api/status.ts)) answers in version 1 of the status format shared by all the apps the admin site shows: the deployed commit, whether the visit database can be reached, visit totals (24 hours, 7 days, 30 days, all time) and how many projects and technologies the site has. It returns totals only, never single visits, and needs the header `Authorization: Bearer <STATUS_TOKEN>`; without the variable set it refuses everyone. The visit figures share one item so that a database outage shows as one error and one unreadable figure instead of five problems. The endpoint gives up on the database after 5 seconds, because the driver waits 30, and never repeats the driver's message, which can contain the cluster's address. Checked against a local stand-in for MongoDB: working, empty, failing the query, hanging, unreachable and not configured. [README.md](README.md) covers the new variable.
+
+## 2026-12-30 10:17 — fix(deps): mongodb 7.10.1 and patched lint tooling, npm audit clean
+
+`mongodb` went from 6.0.0 to 7.10.1 for a critical advisory ([GHSA-qmhq-mh7j-xr7c](https://github.com/advisories/GHSA-qmhq-mh7j-xr7c)): with a `mongodb+srv://` address, which this site uses, forged DNS answers could send the database connection to another server. The fix only exists from 7.8.0 on; 8.0.0 was left out because it is a bigger jump and not needed for it. `npm audit fix` cleared the rest in [package-lock.json](package-lock.json), all development tooling: minimatch (possible since `typescript-eslint` 8.79.0 accepts version 11), cross-spawn and semver. `npm audit` reports 0 vulnerabilities. No code changed: lint and build pass, and against a local stand-in for MongoDB the visit logger saves visits and reconnects after a failure as before.
+
+## 2026-12-30 10:08 — fix(design): quick tour arrows no longer cover the text on tablets
+
+Between 551 and about 870px wide the side arrows of the quick tour covered the edge of the text: by 4px up to 768px, and by up to 16px just above, where the arrows are larger. The side padding in [speeddate.module.css](styles/speeddate.module.css) was narrower than the arrows plus their margin; it is now 4.25rem up to 768px and 5.5rem above, 8px more than the arrows need. Wider screens look the same because the text is capped at 720px. Checked all 10 slides at 551, 768, 820, 880 and 1440px, and at 390 and 320px, where the arrows sit in the bottom bar.
+
+## 2026-12-30 10:00 — fix(design): quick tour arrows on phones, tour popup closes on Esc and outside clicks
+
+On phones the arrows of the quick tour covered the edge of the text by 4px and left it a 208px column at 320px. Up to 550px wide they now sit in a bar fixed to the bottom of the screen and the text uses the full width ([speeddate.module.css](styles/speeddate.module.css)). Slides can be taller than a phone screen and the arrows are now reachable from any scroll position, so [speed-date.tsx](pages/speed-date.tsx) opens every slide at the top. Checked all 10 slides at 1440, 390 and 320px: nothing is wider than the screen, the end of every slide clears the bar, and desktop keeps its layout.
+
+[SpeedDatePopup.tsx](components/SpeedDatePopup.tsx) only closed with its two buttons. Esc and a click outside the card now close it too, the same as "No"; a click inside doesn't.
+
+## 2026-12-30 09:59 — fix(db): reconnect after a failed MongoDB connection
+
+[lib/mongodb.ts](lib/mongodb.ts) connected once, when the module loaded, and every request awaited that same promise. If the first attempt failed (a paused Atlas cluster, a network blip), every visit that server process handled returned a 500 until the process was recycled, even with the database back, which also defeated the browser's retry. It now exports `getClient()`, which connects on the first request, shares the working connection and drops a failed attempt, so the next request connects again; [visit.ts](pages/api/visit.ts) is its only user. Checked with production builds and a local stand-in for MongoDB started after two failed requests: the old build kept returning 500, the new one returned 201 and sent the inserts.
+
+## 2026-12-30 09:49 — fix(projects): drag the orbits around their real centre, retry failed visits
+
+Dragging the orbits on desktop turned the planets by the wrong amount: `pageToSvg` in [Orbits.tsx](components/projects/Orbits.tsx) scaled the pointer position by width only and ignored where the viewBox starts vertically (about 82 units down), so angles were measured around a point below the visible centre. It now uses the SVG's own screen matrix, which also covers letterboxing. In the browser, a 90 degree drag around the centre turns the planets 90 degrees at 1440, 1920 and 1000 px wide; the old formula gives 53. Phones have no orbit dragging.
+
+[VisitLogger.tsx](components/VisitLogger.tsx) marked the visit as recorded on any response, because `fetch` only rejects on network errors, so a visit lost to a 500 (a paused Atlas cluster, for example) was never retried. It now sets the flag only on a successful response, and the next page load in that session tries again.
+
+## 2026-12-30 09:12 — docs(workflow): keep open threads in a local SESSION.md
+
+[CLAUDE.md](CLAUDE.md) now imports `SESSION.md`, a short list of the open threads of the work in progress, and says how to maintain it. Conversation history can be cleared or expire, and whatever was still open then went with it. The file is in [.gitignore](.gitignore) because it describes one machine's work in progress; planned work stays in [TODO.md](TODO.md).
+
 ## 2026-11-12 09:59 — chore(content): remove the 2023 CV PDF
 
 Deleted `public/Jacopo Lombardo.pdf`, a one-page Canva export from 2023. No page linked to it, but everything in `public/` is served, so it was still downloadable at `/Jacopo%20Lombardo.pdf` with the old `jacopo.lombardo@outlook.com` address; the site everywhere else uses `job@jacopolombardo.com`.
