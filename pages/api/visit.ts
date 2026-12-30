@@ -1,5 +1,5 @@
 import type { NextApiRequest, NextApiResponse } from "next";
-import clientPromise from "@/lib/mongodb";
+import getClient from "@/lib/mongodb";
 
 // A visit is a few hundred bytes; the limits stop anyone from filling the database through this public endpoint.
 export const config = { api: { bodyParser: { sizeLimit: "4kb" } } };
@@ -36,7 +36,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
       screenHeight: pixels(body.screenHeight),
     };
 
-    const client = await clientPromise;
+    const client = await getClient();
     const db = client.db("personal-site");
     await db.collection("visitors").insertOne(doc);
 

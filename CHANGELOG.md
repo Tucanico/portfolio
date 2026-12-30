@@ -16,6 +16,10 @@ Body paragraph: what changed and why. Reference files with [path](path) links.
 
 ---
 
+## 2026-12-30 09:59 — fix(db): reconnect after a failed MongoDB connection
+
+[lib/mongodb.ts](lib/mongodb.ts) connected once, when the module loaded, and every request awaited that same promise. If the first attempt failed (a paused Atlas cluster, a network blip), every visit that server process handled returned a 500 until the process was recycled, even with the database back, which also defeated the browser's retry. It now exports `getClient()`, which connects on the first request, shares the working connection and drops a failed attempt, so the next request connects again; [visit.ts](pages/api/visit.ts) is its only user. Checked with production builds and a local stand-in for MongoDB started after two failed requests: the old build kept returning 500, the new one returned 201 and sent the inserts.
+
 ## 2026-12-30 09:49 — fix(projects): drag the orbits around their real centre, retry failed visits
 
 Dragging the orbits on desktop turned the planets by the wrong amount: `pageToSvg` in [Orbits.tsx](components/projects/Orbits.tsx) scaled the pointer position by width only and ignored where the viewBox starts vertically (about 82 units down), so angles were measured around a point below the visible centre. It now uses the SVG's own screen matrix, which also covers letterboxing. In the browser, a 90 degree drag around the centre turns the planets 90 degrees at 1440, 1920 and 1000 px wide; the old formula gives 53. Phones have no orbit dragging.
