@@ -16,6 +16,10 @@ Body paragraph: what changed and why. Reference files with [path](path) links.
 
 ---
 
+## 2026-12-30 10:46 — feat(api): status endpoint for the admin site
+
+`GET /api/status` ([pages/api/status.ts](pages/api/status.ts)) answers in version 1 of the status format shared by all the apps the admin site shows: the deployed commit, whether the visit database can be reached, visit totals (24 hours, 7 days, 30 days, all time) and how many projects and technologies the site has. It returns totals only, never single visits, and needs the header `Authorization: Bearer <STATUS_TOKEN>`; without the variable set it refuses everyone. The visit figures share one item so that a database outage shows as one error and one unreadable figure instead of five problems. The endpoint gives up on the database after 5 seconds, because the driver waits 30, and never repeats the driver's message, which can contain the cluster's address. Checked against a local stand-in for MongoDB: working, empty, failing the query, hanging, unreachable and not configured. [README.md](README.md) covers the new variable.
+
 ## 2026-12-30 10:17 — fix(deps): mongodb 7.10.1 and patched lint tooling, npm audit clean
 
 `mongodb` went from 6.0.0 to 7.10.1 for a critical advisory ([GHSA-qmhq-mh7j-xr7c](https://github.com/advisories/GHSA-qmhq-mh7j-xr7c)): with a `mongodb+srv://` address, which this site uses, forged DNS answers could send the database connection to another server. The fix only exists from 7.8.0 on; 8.0.0 was left out because it is a bigger jump and not needed for it. `npm audit fix` cleared the rest in [package-lock.json](package-lock.json), all development tooling: minimatch (possible since `typescript-eslint` 8.79.0 accepts version 11), cross-spawn and semver. `npm audit` reports 0 vulnerabilities. No code changed: lint and build pass, and against a local stand-in for MongoDB the visit logger saves visits and reconnects after a failure as before.
