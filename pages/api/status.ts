@@ -110,7 +110,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
 
   res.status(200).json({
     schema: 1,
-    app: "personal-site",
+    app: "portfolio",
     generatedAt: new Date().toISOString(),
     deploy: {
       version: process.env.VERCEL_GIT_COMMIT_SHA?.slice(0, 7) || null,

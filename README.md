@@ -1,4 +1,4 @@
-# Personal Site
+# Portfolio
 
 Portfolio of Jacopo Lombardo, live at [jacopolombardo.com](https://jacopolombardo.com). Built with Next.js 16 (Pages Router) and deployed on Vercel. Its content lives in [public/projects.json](public/projects.json); MongoDB Atlas stores only the visits.
 

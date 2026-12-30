@@ -16,6 +16,10 @@ Body paragraph: what changed and why. Reference files with [path](path) links.
 
 ---
 
+## 2026-12-30 11:02 — chore(infra): rename the project to portfolio
+
+The project is now called `portfolio` in the status endpoint, [package.json](package.json), [README.md](README.md) and on GitHub, because that says what it is in the admin site's list of apps. It was done before the endpoint went live, since an app's short name in the status format is meant to stay fixed. The MongoDB database and the Cloudinary folder keep the name `personal-site`: the saved visits and the image links depend on it.
+
 ## 2026-12-30 10:51 — chore(content): drop a repeated tag and reformat projects.json
 
 Ciao Claudia listed MongoDB twice, so its page showed the tag twice; the schema now rejects repeated technologies in a project's stack. [public/projects.json](public/projects.json) is also rewritten the way the admin site will save it (`JSON.stringify` with 2 spaces, every list item on its own line), so that its first save doesn't change over 200 lines and later diffs show only the real edit. Apart from the tag, the data is identical.
